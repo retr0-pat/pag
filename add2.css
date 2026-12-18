@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background-color: #D9ADC7;
+}
+
+h1 {
+  font-family: monospace;
+  color: pink;
+  background-color: green;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+}
+
+/* HEADER FIJO */
+
+.header-fijo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 150;
+}
+
+.header-fijo a {
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: pink;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.header-fijo a:hover {
+  transform: scale(1.15);
+}
+
+/* SALAS */
+
+.sala2 {
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 1.5rem 1.5rem; /* 70px arriba para que no lo tape el header */
+  text-align: center;
+}
+
+/* GALERÍA */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.galeria img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+/* VISOR */
+
+#visor {
+  margin: auto;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+
+#visor::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+#visor-img {
+  display: block;
+  height: 88vh;
+  max-width: 92vw;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* BOTÓN SUBIR (PATO) */
+
+.btn-subir {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-subir:hover {
+  transform: scale(1.80);
+}
+
+#sub-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .galeria {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+h1{
+    position: absolute;
+    width: 25%;
+    top: 10%;
+}

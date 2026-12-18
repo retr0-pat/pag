@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background-color: #D9ADC7;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.img1 {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.65);
+}
+
+h1, h2 {
+  font-family: monospace;
+  color: pink;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+}
+
+h1 {
+  color: pink;
+  position: absolute;
+  inset: 0;
+  width: 102%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  font-size: 80px;
+}
+
+.links-banner {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.links-banner a {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #ffffff;
+  opacity: 0.6;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition: opacity 0.2s ease;
+}
+
+.links-banner a:hover {
+  opacity: 1;
+}
+
+.sala1,
+.sala2 {
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.sala1 p,
+.sala2 p {
+  font-size: 1.3rem;
+  color: green;
+  background-color: beige;
+  max-width: 900px;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+/* GALERÍA */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: min(1200px, 95%);
+  margin-top: 2rem;
+}
+
+.galeria img,
+.galeria video {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.galeria img:hover,
+.galeria video:hover {
+  transform: scale(1.05);
+}
+
+/* VISOR */
+
+#visor {
+  margin: auto;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+
+#visor::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+#visor-img,
+#visor-video {
+  display: block;
+  height: 88vh;
+  max-width: 92vw;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+#visor [hidden] {
+  display: none;
+}
+
+/* BOTÓN SUBIR (PATO) */
+
+.btn-subir {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-subir:hover {
+  transform: scale(1.80);
+}
+
+#sub-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* BOTÓN MÚSICA */
+
+#btn-musica {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.2s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+#btn-musica:hover {
+  transform: scale(1.80);
+}
+
+#musica-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* apagado: se ve gris y medio transparente */
+#btn-musica.pausada {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+/* sonando: rebota suave */
+#btn-musica.sonando {
+  animation: rebote 1.6s ease-in-out infinite;
+}
+
+@keyframes rebote {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+
+@media (max-width: 600px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+h2 {
+  background-color: green;
+}
+
+/* HEADER FIJO */
+
+.header-fijo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 150;
+}
+
+.header-fijo a {
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: pink;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.header-fijo a:hover {
+  transform: scale(1.15);
+}

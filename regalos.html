@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="add2.css">
+    <link rel="icon" type="image/png" href="psyduck.png">
+    <title>Mis Regalos</title>
+</head>
+<body>
+    <nav class="header-fijo">
+        <a href="pag.html">← Volver a los cuadros🖼️</a>
+    </nav>
+
+    <section class="sala2">
+        <h1 id="h1">Regalos</h1>
+    
+        <div class="galeria">
+            <img src="regpoto1.png" alt="Regalo 1">
+            <img src="regpoto2.png" alt="Regalo 2">
+            <img src="regpoto3.jpg" alt="Regalo 3">
+            <img src="regpoto4.jpg" alt="Regalo 4">
+        </div>
+    </section>
+
+    <section class="sala2">
+        <div class="galeria">
+            <img src="regpoto5.png" alt="Regalo 5">
+            <img src="regpoto6.JPG" alt="Regalo 6">
+            <img src="regpoto7.JPG" alt="Regalo 7">
+            <img src="regpoto8.JPG" alt="Regalo 8">
+        </div>
+    </section>
+
+    <a href="#h1" class="btn-subir" aria-label="Subir al inicio"><img id="sub-img" src="psyduck.png" alt="fotosubir"></a>
+
+    <dialog id="visor">
+        <img id="visor-img" src="" alt="">
+    </dialog>
+
+    <script>
+        const visor = document.getElementById('visor');
+        const visorImg = document.getElementById('visor-img');
+
+        document.querySelectorAll('.galeria img').forEach(item => {
+            item.addEventListener('click', () => {
+                visorImg.src = item.src;
+                visorImg.alt = item.alt;
+                visor.showModal();
+            });
+        });
+
+        visor.addEventListener('click', () => visor.close());
+    </script>
+</body>
+</html>
