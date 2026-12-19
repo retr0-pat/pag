@@ -1,154 +1,56 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="add2.css">
+    <link rel="icon" type="image/png" href="psyduck.png">
+    <title>Mis Regalos</title>
+</head>
+<body>
+    <nav class="header-fijo">
+        <a href="pag.html">← Volver a los cuadros🖼️</a>
+    </nav>
 
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-}
+    <section class="sala2">
+        <h1 id="h1">Regalos</h1>
+    
+        <div class="galeria">
+            <img src="regpoto1.png" alt="Regalo 1">
+            <img src="regpoto2.png" alt="Regalo 2">
+            <img src="regpoto3.jpg" alt="Regalo 3">
+            <img src="regpoto4.jpg" alt="Regalo 4">
+        </div>
+    </section>
 
-body {
-  background-color: #D9ADC7;
-}
+    <section class="sala2">
+        <div class="galeria">
+            <img src="regpoto5.png" alt="Regalo 5">
+            <img src="regpoto6.JPG" alt="Regalo 6">
+            <img src="regpoto7.JPG" alt="Regalo 7">
+            <img src="regpoto8.JPG" alt="Regalo 8">
+        </div>
+    </section>
 
-h1 {
-  display: inline-block;
-  box-sizing: border-box;
-  font-family: monospace;
-  color: pink;
-  background-color: green;
-  text-align: center;
-  padding: 8px 20px;
-  font-size: clamp(1.1rem, 4.5vw, 3rem);
-  max-width: calc(100% - 2rem);
-  margin: 0 auto;
-  overflow-wrap: break-word;
-}
+    <a href="#h1" class="btn-subir" aria-label="Subir al inicio"><img id="sub-img" src="psyduck.png" alt="fotosubir"></a>
 
-/* HEADER FIJO */
+    <dialog id="visor">
+        <img id="visor-img" src="" alt="">
+    </dialog>
 
-.header-fijo {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(6px);
-  z-index: 150;
-}
+    <script>
+        const visor = document.getElementById('visor');
+        const visorImg = document.getElementById('visor-img');
 
-.header-fijo a {
-  font-family: monospace;
-  font-size: 1.2rem;
-  letter-spacing: 0.2em;
-  color: pink;
-  text-decoration: none;
-  transition: transform 0.2s ease;
-}
+        document.querySelectorAll('.galeria img').forEach(item => {
+            item.addEventListener('click', () => {
+                visorImg.src = item.src;
+                visorImg.alt = item.alt;
+                visor.showModal();
+            });
+        });
 
-.header-fijo a:hover {
-  transform: scale(1.15);
-}
-
-/* SALAS */
-
-.sala2 {
-  min-height: 100vh;
-  width: 100%;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 70px 1.5rem 1.5rem;
-  text-align: center;
-}
-
-/* GALERÍA */
-
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.galeria img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.galeria img:hover {
-  transform: scale(1.05);
-}
-
-/* VISOR */
-
-#visor {
-  margin: auto;
-  border: none;
-  background: transparent;
-  max-width: none;
-  max-height: none;
-  overflow: hidden;
-}
-
-#visor::backdrop {
-  background: rgba(0, 0, 0, 0.8);
-}
-
-#visor-img {
-  display: block;
-  height: 88vh;
-  max-width: 92vw;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-/* BOTÓN SUBIR (PATO) */
-
-.btn-subir {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-  text-decoration: none;
-  transition: transform 0.2s ease;
-}
-
-.btn-subir:hover {
-  transform: scale(1.80);
-}
-
-#sub-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-@media (max-width: 600px) {
-  h1 {
-    font-size: clamp(1.1rem, 6vw, 1.8rem);
-    padding: 8px 18px;
-  }
-
-  .galeria {
-    grid-template-columns: repeat(1, 1fr);
-  }
-}
+        visor.addEventListener('click', () => visor.close());
+    </script>
+</body>
+</html>
