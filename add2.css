@@ -14,16 +14,17 @@ body {
 }
 
 h1 {
+  display: inline-block;
+  box-sizing: border-box;
   font-family: monospace;
   color: pink;
   background-color: green;
   text-align: center;
-  padding: 8px 16px;
+  padding: 8px 20px;
   font-size: clamp(1.1rem, 4.5vw, 3rem);
-  width: fit-content;
-  max-width: 100%;
+  max-width: calc(100% - 2rem);
   margin: 0 auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* HEADER FIJO */
@@ -143,8 +144,8 @@ h1 {
 
 @media (max-width: 600px) {
   h1 {
-    width: 92%;
-    font-size: clamp(1rem, 5.5vw, 1.8rem);
+    font-size: clamp(1.1rem, 6vw, 1.8rem);
+    padding: 8px 18px;
   }
 
   .galeria {
