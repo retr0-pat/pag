@@ -16,7 +16,6 @@ body {
 h1 {
   font-family: monospace;
   color: pink;
-  position: absolute;
   background-color: green;
   text-align: center;
   padding: 8px 16px;
